@@ -1,0 +1,39 @@
+{
+  "name": "mongodb-view",
+  "version": "1.0.0",
+  "description": "MongoDB 增删查改桌面工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.mongoview.app",
+    "productName": "MongoDB Viewer",
+    "compression": "maximum",
+    "asar": true,
+    "removePackageScripts": true,
+    "removePackageKeywords": true,
+    "npmRebuild": false,
+    "win": {
+      "target": "portable",
+      "icon": null
+    },
+    "portable": {
+      "artifactName": "MongoDB-Viewer-${version}-portable.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "node_modules/**/*"
+    ]
+  },
+  "dependencies": {
+    "mongodb": "^6.12.0"
+  },
+  "devDependencies": {
+    "electron": "^33.4.0",
+    "electron-builder": "^25.1.8"
+  }
+}
