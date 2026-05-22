@@ -5,3 +5,9 @@ dist/
 .reasonix/
 .trae/
 .git/
+
+# Temp/PowerShell files
+\$null
+0
+*.bak
+.trae/
