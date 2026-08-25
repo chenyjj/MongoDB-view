@@ -38,6 +38,12 @@ function initTauriAPI() {
         invoke('db_list_field_values', { connId, dbName, collectionName: coll, field, filter: filter || null }),
       ping: (connId) =>
         invoke('db_ping', { connId }),
+      fsLoadData: () =>
+        invoke('fs_load_data'),
+      fsSaveData: (content) =>
+        invoke('fs_save_data', { content }),
+      fsLoadLegacy: () =>
+        invoke('fs_load_legacy'),
     };
     return true;
   }

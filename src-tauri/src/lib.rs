@@ -27,6 +27,9 @@ pub fn run() {
             commands::aggregate::db_aggregate_sum,
             commands::aggregate::db_list_field_values,
             commands::connect::db_ping,
+            commands::storage::fs_load_data,
+            commands::storage::fs_save_data,
+            commands::storage::fs_load_legacy,
         ])
         .run(tauri::generate_context!())
         .expect("启动应用失败");

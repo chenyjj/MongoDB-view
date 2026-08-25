@@ -8,7 +8,8 @@ function init() {
   initGold();
 }
 
-function onReady() {
+async function onReady() {
+  await initPersistence();
   init();
   var url = typeof loadLastConn === 'function' ? loadLastConn() : '';
   if (url) {

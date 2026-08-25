@@ -169,11 +169,10 @@ function startEdit(td) {
     const c2 = conn();
     const data = {};
     let finalVal = nv;
-    if (isTs && /^\d{4}-\d{2}-\d{2}\s\d{2}:\d{2}$/.test(nv)) {
-      const [datePart, timePart] = nv.split(' ');
-      const [y, m, d2] = datePart.split('-').map(Number);
-      const [hh, mm] = timePart.split(':').map(Number);
-      finalVal = Math.floor(new Date(y, m - 1, d2, hh, mm).getTime() / 1000);
+    const tsVal = isTs ? parseLocalTs(nv) : null;
+    if (tsVal !== null) {
+      // 时间戳字段：把显示的 “YYYY-MM-DD HH:MM[:SS]” 重新转回 Unix 秒写入
+      finalVal = tsVal;
     } else if (nv === 'null' || nv === '') finalVal = null;
     else if (nv === 'true') finalVal = true;
     else if (nv === 'false') finalVal = false;

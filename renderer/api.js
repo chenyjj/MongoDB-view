@@ -188,5 +188,8 @@ api.clearField = clearField;
 api.aggregateSum = aggregateSum;
 api.listFieldValues = listFieldValues;
 api.ping = ping;
+api.fsLoadData = function() { return window.mongoAPI.fsLoadData(); };
+api.fsSaveData = function(content) { return window.mongoAPI.fsSaveData(content); };
+api.fsLoadLegacy = function() { return window.mongoAPI.fsLoadLegacy(); };
 
 

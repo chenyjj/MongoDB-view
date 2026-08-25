@@ -59,6 +59,24 @@ function formatCell(v) {
 }
 
 /**
+ * 将 “YYYY-MM-DD[ HH:MM[:SS]]” 等时间字符串解析为 Unix 秒（时间戳）。
+ * 与 formatCell 的本地时间显示保持一致，保证“显示→编辑→回写”往返不漂移。
+ * 兼容格式：2026-08-25、2026-08-25 14:30、2026-08-25 14:30:06、2026-08-25T14:30
+ * @param {string} s - 时间字符串
+ * @returns {number|null} Unix 秒；格式无效返回 null
+ */
+function parseLocalTs(s) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/.exec(String(s).trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const hh = m[4] !== undefined ? +m[4] : 0;
+  const mm = m[5] !== undefined ? +m[5] : 0;
+  const ss = m[6] !== undefined ? +m[6] : 0;
+  const t = new Date(y, mo - 1, d, hh, mm, ss).getTime() / 1000;
+  return Number.isFinite(t) ? Math.floor(t) : null;
+}
+
+/**
  * 显示 toast 通知
  * @param {string} message - 通知内容
  * @param {string} type - 类型（success / error）
