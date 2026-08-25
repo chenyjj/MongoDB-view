@@ -5,7 +5,10 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable"
+    "build": "electron-builder --win portable",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "build": {
     "appId": "com.mongoview.app",
@@ -33,7 +36,9 @@
     "mongodb": "^6.12.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.11.2",
     "electron": "^33.4.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "serve": "^14.2.6"
   }
 }

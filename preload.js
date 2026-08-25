@@ -5,7 +5,7 @@ contextBridge.exposeInMainWorld('mongoAPI', {
   disconnect: (connId) => ipcRenderer.invoke('db:disconnect', connId),
   listDatabases: (connId) => ipcRenderer.invoke('db:list-databases', connId),
   listCollections: (connId, dbName) => ipcRenderer.invoke('db:list-collections', connId, dbName),
-  getFields: (connId, dbName, collectionName) => ipcRenderer.invoke('db:get-fields', connId, dbName, collectionName),
+  getFields: (connId, dbName, collectionName, force) => ipcRenderer.invoke('db:get-fields', connId, dbName, collectionName, force),
   query: (connId, dbName, collectionName, filter, projection, skip, limit, sort) =>
     ipcRenderer.invoke('db:query', connId, dbName, collectionName, filter, projection, skip, limit, sort),
   count: (connId, dbName, collectionName, filter) => ipcRenderer.invoke('db:count', connId, dbName, collectionName, filter),

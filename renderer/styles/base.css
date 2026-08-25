@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #252536;
+  --bg-tertiary: #2d2d44;
+  --bg-hover: #35355a;
+  --bg-active: #3d3d6b;
+  --border-color: #3d3d5c;
+  --text-primary: #e0e0f0;
+  --text-secondary: #a0a0c0;
+  --text-muted: #707090;
+  --accent: #6c8cff;
+  --accent-hover: #8aa4ff;
+  --success: #4caf7d;
+  --success-hover: #5ecb8e;
+  --danger: #e0556a;
+  --danger-hover: #f06070;
+  --warning: #e0a040;
+  --scrollbar-thumb: #4a4a6a;
+  --scrollbar-track: #252536;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+

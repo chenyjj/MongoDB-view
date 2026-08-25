@@ -6,6 +6,10 @@ dist/
 .trae/
 .git/
 
+# Rust / Tauri 构建产物
+src-tauri/target/
+!src-tauri/target/public/
+
 # Temp/PowerShell files
 \$null
 0

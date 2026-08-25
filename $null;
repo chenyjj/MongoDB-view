@@ -1,7 +1,0 @@
-At line:1 char:132
-+ ... ext.Encoding]::UTF8;(Get-Item node_modules).Length powershell -Comman ...
-+                                                        ~~~~~~~~~~
-Unexpected token 'powershell' in expression or statement.
-    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
-    + FullyQualifiedErrorId : UnexpectedToken
- 

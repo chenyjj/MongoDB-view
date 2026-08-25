@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' http://ipc.localhost; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
   <title>MongoDB Viewer</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -59,7 +59,10 @@
         <div class="panel-section">
           <div class="section-header">
             <span>分组管理</span>
-            <button id="btn-add-group" class="btn btn-small btn-primary" disabled title="新建分组">+</button>
+            <span class="group-header-actions">
+              <button id="btn-import-groups" class="btn btn-small btn-secondary" disabled title="从其他连接导入分组">导入</button>
+              <button id="btn-add-group" class="btn btn-small btn-primary" disabled title="新建分组">+</button>
+            </span>
           </div>
           <div id="groups-tree" class="groups-container">
             <div class="empty-hint">点击 + 创建分组</div>
@@ -96,6 +99,16 @@
           </table>
         </div>
         <div id="pagination">
+          <div class="page-size-group">
+            <label class="toolbar-label">每页</label>
+            <select id="page-size-select">
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="500">500</option>
+              <option value="0">全部</option>
+            </select>
+          </div>
           <button id="btn-prev" class="btn btn-small" disabled>上一页</button>
           <span id="page-info">第 1 页</span>
           <button id="btn-next" class="btn btn-small" disabled>下一页</button>
@@ -137,6 +150,22 @@
     </div>
   </div>
 
-  <script src="renderer.js"></script>
+  <!-- 基础层 -->
+  <script src="ipc.js"></script>
+  <script src="utils.js"></script>
+  <script src="state.js"></script>
+  <script src="api.js"></script>
+  <!-- UI 模块 -->
+  <script src="ui/modal.js"></script>
+  <script src="ui/tabs.js"></script>
+  <script src="ui/fields.js"></script>
+  <script src="ui/groups.js"></script>
+  <script src="ui/virtual-scroll.js"></script>
+  <script src="ui/table.js"></script>
+  <script src="ui/toolbar.js"></script>
+  <!-- 功能模块 -->
+  <script src="features/gold.js"></script>
+  <!-- 入口 -->
+  <script src="app.js"></script>
 </body>
 </html>

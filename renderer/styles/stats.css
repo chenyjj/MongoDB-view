@@ -1,0 +1,91 @@
+#stats-search-row {
+  border-top: 1px solid var(--border-color);
+  padding-top: 2px;
+}
+
+.stats-bar {
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 8px 20px;
+  font-size: 14px;
+}
+
+.stats-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stats-label {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  min-width: 80px;
+}
+
+.stats-item {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.stats-item strong {
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.stat-total { width: 120px; }
+.stat-new { width: 120px; }
+.stat-value { width: 130px; }
+.stat-price { width: 140px; }
+
+.stats-select {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+  width: 170px;
+}
+
+.stats-price-input {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 13px;
+  width: 110px;
+  text-align: right;
+}
+
+#stats-search-row {
+  border-top: 1px solid var(--border-color);
+  padding-top: 4px;
+  margin-top: 3px;
+}
+#stats-search-row .stats-label {
+  min-width: 80px;
+}
+.stats-select-placeholder {
+  display: inline-block;
+  width: 158px;
+  margin-right: 12px;
+}
+
+.stats-price-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.stats-unit {
+  color: var(--text-muted);
+  font-size: 11px;
+  margin-left: 1px;
+}
+
+/* 虚拟滚动样式 */

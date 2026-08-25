@@ -210,7 +210,7 @@ ipcMain.handle('db:query', async (_event, connId, dbName, collectionName, filter
     if (sort) {
       cursor.sort(sort);
     }
-    const docs = await cursor.skip(skip || 0).limit(limit || 50).toArray();
+    const docs = await cursor.skip(skip || 0).limit(limit > 0 ? limit : 0).toArray();
     // 将 BSON 特殊类型转换为 JSON 安全值，避免 IPC 序列化后 ObjectId 变为普通对象
     const safeDocs = docs.map(doc => serializeDoc(doc));
     return { success: true, docs: safeDocs };
